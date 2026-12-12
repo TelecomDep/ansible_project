@@ -1,0 +1,28 @@
+---
+system_packages:
+  - python3.10
+  - python3.10-dev
+  - python3.10-venv
+  - python3-pip
+  - python3-setuptools
+  - python3-packaging
+  - python3-tk
+  - build-essential
+  - git
+  - curl
+
+python_packages:
+  - pytest
+  - matplotlib
+  - memory-profiler
+  - ruff
+  - mypy
+  - ipykernel
+
+vscode_extensions:
+  - ms-python.python
+  - ms-python.vscode-pylance
+  - ms-python.debugpy
+  - charliermarsh.ruff
+  - ms-python.mypy-type-checker
+  - ms-toolsai.jupyter

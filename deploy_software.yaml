@@ -1,8 +1,10 @@
 ---
 - name: Set up development environment for students
   hosts: all
-  become: true
+  become: false
   roles:
+    # - role: hiryanov_python
+    - role: python_venv
     # - role: student
     # - role: base_soft
     # - role: language_layout

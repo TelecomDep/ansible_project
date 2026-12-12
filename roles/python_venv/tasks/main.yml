@@ -1,0 +1,91 @@
+---
+- name: Install system packages
+  become: true
+  ansible.builtin.apt:
+    name: "{{ system_packages }}"
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Create venv and install Python packages
+  become: true
+  become_user: "{{ target_user }}"
+  ansible.builtin.pip:
+    name: "{{ python_packages }}"
+    virtualenv: "{{ venv_path }}"
+    virtualenv_command: "python3.10 -m venv"
+    state: present
+
+- name: Register IPython kernel for VS Code Jupyter
+  become: true
+  become_user: "{{ target_user }}"
+  ansible.builtin.command:
+    argv:
+      - "{{ venv_path }}/bin/python"
+      - -m
+      - ipykernel
+      - install
+      - --user
+      - --name=algorithms-venv
+      - --display-name="Python 3.10 (Algorithms)"
+  register: kernel_result
+  changed_when: "'Installed kernelspec' in kernel_result.stdout"
+
+- name: Install VS Code extensions
+  become: true
+  become_user: "{{ target_user }}"
+  ansible.builtin.command:
+    argv: "{{ ['code'] + (vscode_extensions | map('regex_replace', '^(.*)$', '--install-extension=\\1') | list) }}"
+  register: vscode_result
+  changed_when: "'successfully installed' in (vscode_result.stdout | lower)"
+
+- name: Ensure VS Code user configuration directory exists
+  become: true
+  become_user: "{{ target_user }}"
+  ansible.builtin.file:
+    path: "/home/{{ target_user }}/.config/Code/User"
+    state: directory
+    mode: "0755"
+
+- name: Configure VS Code settings.json
+  become: true
+  become_user: "{{ target_user }}"
+  ansible.builtin.copy:
+    dest: "/home/{{ target_user }}/.config/Code/User/settings.json"
+    mode: "0644"
+    content: |
+      {
+        "security.workspace.trust.enabled": false,
+        "python.defaultInterpreterPath": "{{ venv_path }}/bin/python",
+        "python.terminal.activateEnvironment": true,
+        "python.terminal.activateEnvInCurrentTerminal": true,
+        "jupyter.kernels.excludePythonEnvironments": [
+          "/usr/bin/python3",
+          "/usr/bin/python3.10",
+          "/bin/python3",
+          "/bin/python3.10"
+        ],
+        "ruff.path": ["{{ venv_path }}/bin/ruff"],
+        "mypy-type-checker.path": ["{{ venv_path }}/bin/mypy"]
+      }
+# - name: Configure default Python interpreter in VS Code settings.json
+#   become: true
+#   become_user: "{{ target_user }}"
+#   ansible.builtin.copy:
+#     dest: "/home/{{ target_user }}/.config/Code/User/settings.json"
+#     mode: "0644"
+#     content: |
+#       {
+#         "python.defaultInterpreterPath": "{{ venv_path }}/bin/python",
+#         "python.terminal.activateEnvironment": true,
+#         "ruff.path": ["{{ venv_path }}/bin/ruff"],
+#         "mypy-type-checker.path": ["{{ venv_path }}/bin/mypy"]
+#       }
+
+# - name: Reset VS Code settings to disable default venv
+#   become: true
+#   become_user: "{{ target_user }}"
+#   ansible.builtin.copy:
+#     dest: "/home/{{ target_user }}/.config/Code/User/settings.json"
+#     mode: "0644"
+#     content: "{}\n"
