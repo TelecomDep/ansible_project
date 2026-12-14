@@ -1,0 +1,15 @@
+---
+- name: Поиск файлов и директорий верхнего уровня в {{ user_home }}
+  ansible.builtin.find:
+    paths: "{{ user_home }}"
+    hidden: true
+    file_type: any
+    recurse: false
+  register: found_files
+
+- name: Удаление объектов, не входящих в белый список
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: absent
+  loop: "{{ found_files.files }}"
+  when: item.path | basename not in keep_items

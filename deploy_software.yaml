@@ -4,7 +4,7 @@
   become: false
   roles:
     # - role: hiryanov_python
-    - role: python_venv
+    # - role: python_venv
     # - role: student
     # - role: base_soft
     # - role: language_layout
@@ -19,4 +19,4 @@
     # - role: kumir
     # - role: power_off_idle # this should be executed LAST!!!!!!
     # - role: yandex
-    # - role: power_off_immediate #  выклоючить хосты 
+    - role: power_off_immediate #  выклоючить хосты 

@@ -1,0 +1,22 @@
+---
+target_user: student
+user_home: "/home/{{ target_user }}"
+
+# Список стандартных файлов и каталогов Ubuntu 22.04 для сохранения
+keep_items:
+  - ".bashrc"
+  - ".profile"
+  - ".bash_logout"
+  - ".sudo_as_admin_successful"
+  - ".cache"
+  - ".config"
+  - ".local"
+  - ".ssh"
+  - "Desktop"
+  - "Documents"
+  - "Downloads"
+  - "Music"
+  - "Pictures"
+  - "Public"
+  - "Templates"
+  - "Videos"

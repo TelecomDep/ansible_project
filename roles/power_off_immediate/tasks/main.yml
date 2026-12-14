@@ -1,5 +1,4 @@
----
-- name: Выключить хост с задержкой в 10 секунд
+- name: Выключение удаленного хоста
   community.general.shutdown:
-    delay: 10
-    msg: "Сервер выключается через Ansible!"
+    msg: "Выключение сервера через Ansible"
+  become: true
