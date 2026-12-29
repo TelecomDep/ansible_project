@@ -2,3 +2,9 @@
   community.general.shutdown:
     msg: "Выключение сервера через Ansible"
   become: true
+
+# - name: Immediate reboot
+#   ansible.builtin.reboot:
+#     pre_reboot_delay: 0
+#     post_reboot_delay: 0
+#   become: true

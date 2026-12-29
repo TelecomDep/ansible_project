@@ -7,6 +7,21 @@
     update_cache: true
     cache_valid_time: 3600
 
+# - name: Remove broken venv directory
+#   ansible.builtin.file:
+#     path: /home/student/.venv
+#     state: absent
+#   become: true
+
+# - name: Ensure student owns home directory
+#   ansible.builtin.file:
+#     path: /home/student
+#     owner: student
+#     group: students
+#     state: directory
+#   become: true
+#   become_user: root
+
 - name: Create venv and install Python packages
   become: true
   become_user: "{{ target_user }}"

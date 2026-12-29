@@ -19,4 +19,4 @@
     # - role: kumir
     # - role: power_off_idle # this should be executed LAST!!!!!!
     # - role: yandex
-    - role: power_off_immediate #  выклоючить хосты 
+    # - role: power_off_immediate #  выклоючить хосты 
